@@ -1,0 +1,447 @@
+/* HR Dashboard - Custom Styles */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+}
+
+/* Sidebar Animations */
+.sidebar {
+    box-shadow: 2px 0 8px rgba(0, 0, 0, 0.1);
+}
+
+.sidebar.open {
+    width: 280px;
+}
+
+.sidebar.closed {
+    width: 0;
+}
+
+/* Collapsed (narrow) desktop state */
+.sidebar.collapsed {
+    width: 88px; /* narrow icons-only width */
+}
+
+/* Hide text elements in collapsed sidebar */
+.sidebar.collapsed .logo-text {
+    display: none;
+}
+
+.sidebar.collapsed .nav-label {
+    display: none;
+}
+
+.sidebar.collapsed nav > div > div:first-child span:not([src]) {
+    display: none;
+}
+
+.sidebar.collapsed nav > div span:nth-child(2) {
+    display: none;
+}
+
+/* Hide dropdown indicators in collapsed state */
+.sidebar.collapsed nav svg {
+    display: none;
+}
+
+/* Hide settings text in collapsed state */
+.sidebar.collapsed .absolute.bottom-0 span {
+    display: none;
+}
+
+/* Center nav items in collapsed state */
+.sidebar.collapsed nav .nav-item {
+    justify-content: center;
+}
+
+.sidebar.collapsed nav > div > div {
+    justify-content: center;
+}
+
+/* Collapse dropdowns in collapsed state */
+.sidebar.collapsed #myInfoDropdown,
+.sidebar.collapsed #teamDropdown,
+.sidebar.collapsed #projectDropdown {
+    display: none;
+}
+
+/* Hide dropdown arrow images in collapsed state */
+.sidebar.collapsed nav > div > div span img[src*="dropdown"] {
+    display: none;
+}
+
+/* Adjust logo section padding when collapsed */
+.sidebar.collapsed > div:first-child {
+    padding: 1.5rem 0.5rem;
+    justify-content: center;
+    gap: 0;
+}
+
+/* Ensure close button stays visible and centered */
+.sidebar.collapsed > div:first-child button {
+    position: relative;
+}
+
+/* Adjust nav items padding for better icon alignment */
+.sidebar.collapsed nav .nav-item,
+.sidebar.collapsed nav > div > div {
+    padding-left: 0.75rem;
+    padding-right: 0.75rem;
+    justify-content: center;
+}
+
+/* Hide text in my-info and team dropdowns when collapsed */
+.sidebar.collapsed nav > div > div:nth-child(n+2) {
+    flex-direction: column;
+}
+
+.sidebar.collapsed nav > div > div:nth-child(n+2) .flex.items-center.gap-3 span {
+    display: none;
+}
+
+
+@media (min-width: 768px) {
+    .sidebar {
+        width: 14rem !important;
+    }
+
+    /* On desktop the closed class should not hide the sidebar; collapsed handles narrow state */
+    .sidebar.closed {
+        width: 0 !important;
+    }
+
+    .sidebar.collapsed {
+        width: 88px !important;
+    }
+}
+
+@media (min-width: 320px){
+
+.sidebar.open ~ .main-content {
+    margin-left: calc(242px + 66px) !important;
+}
+
+}
+
+@media (min-width: 768px){
+
+.sidebar.open ~ .main-content {
+    margin-left: calc(242px + 10px) !important;
+}
+
+}
+
+/* Shift main content based on sidebar state, keep a 10px gap */
+.main-content {
+    transition: margin-left 0.3s ease;
+    margin-left: 0; /* default for mobile/closed */
+}
+
+/* When sidebar is open (desktop) shift content to the right by sidebar width + 10px gap */
+.sidebar.open ~ .main-content {
+    margin-left: calc(242px + 10px);
+}
+
+/* When sidebar is collapsed show icons only and shift content by collapsed width + 10px */
+.sidebar.collapsed ~ .main-content {
+    margin-left: calc(88px + 26px);
+}
+
+/* Ensure closed (mobile) leaves no left margin */
+.sidebar.closed ~ .main-content {
+    /* keep a small gap from the left edge when sidebar is closed (desktop) */
+    margin-left: 10px;
+}
+
+/* Logo Text Animation */
+.logo-text {
+    letter-spacing: 0.1em;
+    font-weight: 700;
+}
+
+/* Navigation Items */
+.nav-item {
+    position: relative;
+    overflow: hidden;
+}
+
+.nav-item::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: rgba(255, 255, 255, 0.1);
+    transition: left 0.3s ease;
+}
+
+.nav-item:hover::before {
+    left: 100%;
+}
+
+.nav-item.active-nav {
+    /* background-color: rgba(255, 255, 255, 0.1); */
+    /* border-left: 3px solid #b8145e; */
+    padding-left: calc(1rem - 3px);
+}
+
+.nav-label {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* Employee Card Styles */
+.employee-card {
+    background: white;
+    border-radius: 0.5rem;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+    cursor: pointer;
+    overflow: hidden;
+    border-radius: 24px;
+    border: 1px solid #E5E5E4;
+    animation: fadeIn 0.5s ease-out;
+}
+
+.employee-card:hover {
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+    transform: translateY(-2px);
+}
+
+.employee-avatar {
+    border-radius: 50%;
+    object-fit: cover;
+    /* border: 4px solid #e5e7eb; */
+    /* transition: border-color 0.3s ease; */
+}
+
+.employee-card:hover .employee-avatar {
+    border-color: #14b8a6;
+}
+
+.skill-dot {
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 50%;
+    transition: transform 0.3s ease;
+}
+
+.skill-dot:hover {
+    transform: scale(1.3);
+}
+
+.skill-dot.filled-1 {
+    background-color: #FFC83E;
+}
+
+.skill-dot.filled-2 {
+    background-color: #FB8C3D;
+}
+
+.skill-dot.filled-3 {
+    background-color: #22c55e;
+}
+
+.skill-dot.filled-4 {
+    background-color: #6194EC;
+}
+
+.badge-icon {
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    width: 2rem;
+    height: 2rem;
+    background-color: #1f2937;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+    border: 2px solid white;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+/* Search Input Focus */
+#searchInput:focus {
+    box-shadow: 0 0 0 3px rgba(20, 184, 166, 0.1);
+}
+
+/* Animations */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes slideIn {
+    from {
+        transform: translateX(-100%);
+    }
+    to {
+        transform: translateX(0);
+    }
+}
+
+@keyframes slideOut {
+    from {
+        transform: translateX(0);
+    }
+    to {
+        transform: translateX(-100%);
+    }
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .sidebar {
+        position: fixed;
+        left: 0;
+        top: 0;
+        height: 100vh;
+        z-index: 40;
+        animation: slideIn 0.3s ease-out;
+    }
+
+    .sidebar.closed {
+        animation: slideOut 0.3s ease-out;
+    }
+
+    /* On small screens, when sidebar is closed we want the main content flush (no offset) */
+    .sidebar.closed ~ .main-content {
+        margin-left: 0;
+    }
+
+    .nav-label {
+        display: inline;
+    }
+}
+
+/* Overlay */
+#sidebarOverlay {
+    transition: opacity 0.3s ease;
+}
+
+#sidebarOverlay.visible {
+    display: block;
+}
+
+/* Smooth transitions for all interactive elements */
+button,
+input,
+select {
+    transition: all 0.2s ease;
+}
+
+button:hover {
+    /* background-color: rgba(0, 0, 0, 0.05); */
+    color: white;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #f1f5f9;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #94a3b8;
+}
+
+/* Grid responsive adjustments */
+@media (max-width: 640px) {
+    #employeeGrid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (min-width: 641px) and (max-width: 1024px) {
+    #employeeGrid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (min-width: 1025px) and (max-width: 1280px) {
+    #employeeGrid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+@media (min-width: 1281px) {
+    #employeeGrid {
+        grid-template-columns: repeat(4, 1fr);
+    }
+}
+
+/* Pagination styling */
+#rowsPerPage {
+    background-color: white;
+    border: 1px solid #d1d5db;
+    border-radius: 0.5rem;
+    padding: 0.25rem 0.75rem;
+    font-size: 0.875rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+#rowsPerPage:hover {
+    border-color: #9ca3af;
+}
+
+#rowsPerPage:focus {
+    outline: none;
+}
+
+/* Time display animation */
+@keyframes pulse {
+    0%, 100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.8;
+    }
+}
+
+#timeDisplay {
+    animation: pulse 2s infinite;
+}
+
+/* Empty state */
+.empty-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 3rem;
+    text-align: center;
+    color: #6b7280;
+}
+
+.empty-state svg {
+    width: 3rem;
+    height: 3rem;
+    margin-bottom: 1rem;
+    opacity: 0.5;
+}
